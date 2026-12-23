@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrew Gammon portfolio</title>
+<meta name="claude:search" content="A one-page engineering portfolio website for a mechanical engineering student. It has a blueprint-blue hero with a headshot, an about section, project cards, and case studies for an automated inspection machine (including an electrical enclosure design), a project engineering internship and a stock valuation competition, followed by skills and contact details. Also called a personal portfolio site or engineering resume website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfd,#0d1520);--ink:light-dark(#142030,#e6edf5);--soft:light-dark(#55657a,#9aabbf);--line:light-dark(#d5dde7,#253447);--panel:light-dark(#eef3f8,#132033);--bp:#123f73;--bp2:#0e335f;--acc:#ff5a36}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0 0 .4em;font-weight:700}
+h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(32px,4vw,46px)}h3{font-size:24px}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bp2);color:#fff;padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+nav b{font:700 22px "Barlow Condensed",sans-serif;margin-right:auto}
+nav a{text-decoration:none;font-weight:500;padding:10px 2px;opacity:.85}
+nav a:hover,nav a:focus-visible{opacity:1;box-shadow:inset 0 -2px var(--acc)}
+.hero{background:var(--bp);color:#fff;background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:28px 28px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero p{font-size:19px;color:#d6e3f3}
+.tag{display:inline-block;background:var(--acc);color:#fff;font-weight:600;padding:3px 10px;border-radius:3px;margin-bottom:16px;font-size:14px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:4px;font-weight:600;text-decoration:none;background:var(--acc);color:#fff}
+.btn.o{background:transparent;border:2px solid #ffffffaa}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.headshot{display:block;width:100%;max-width:380px;height:auto;aspect-ratio:3/4;object-fit:cover;justify-self:center;border-radius:8px;border:6px solid #ffffff;box-shadow:0 18px 40px #0005}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.hero .note{color:#a9c0dc}
+.about .wrap>div{max-width:860px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin-top:18px}
+.facts div{background:var(--bg);padding:16px}
+.facts strong{display:block;font:700 28px "Barlow Condensed",sans-serif;color:var(--acc)}
+.facts span{color:var(--soft);font-size:14px}
+.ph{background:var(--panel);border:1.5px dashed var(--soft);border-radius:6px;display:grid;place-items:center;color:var(--soft);font-size:14px;text-align:center;padding:12px;background-image:repeating-linear-gradient(45deg,transparent 0 10px,light-dark(#00000008,#ffffff08) 10px 20px)}
+.portrait{width:100%;max-width:320px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:block}
+.gal img,.wide img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px}
+.gal a{display:block}.gal a:focus-visible img{outline:3px solid var(--acc)}
+h4{font:700 19px "Barlow Condensed",Barlow,sans-serif;margin:0 0 .4em;color:var(--acc)}
+.case ul{margin:0;padding-left:20px}.case li{margin-bottom:6px}
+.poc{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}.poc img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px}@media(max-width:600px){.poc{grid-template-columns:minmax(0,1fr)}}
+.case+.case{border-top:1px solid var(--line)}
+.alt{background:var(--panel)}.alt .facts div{background:var(--panel)}
+.soon{display:inline-block;font-size:13px;font-weight:600;color:var(--bp);background:light-dark(#dbe7f4,#1d3556);border-radius:3px;padding:2px 8px}
+:root[data-theme=dark] .soon{color:#cfe0f5}
+.itp{width:100%;border-collapse:collapse;font-size:14px;background:var(--bg)}.itp th,.itp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.itp th{background:var(--bp);color:#fff;font-weight:600}
+.h{font-weight:600;border-radius:3px;padding:1px 8px;display:inline-block}.h.w{background:#ffd8c2;color:#7a2e00}.h.hd{background:#ffc1c1;color:#7a0000}.h.r{background:#fff0b3;color:#5c4700}
+.projects{background:var(--panel)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;margin-top:26px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
+.card .ph{aspect-ratio:16/10;border:0;border-radius:0;border-bottom:1px solid var(--line)}
+.card div.b{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card small{color:var(--acc);font-weight:600}
+.card p{color:var(--soft);margin:0;font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}
+.chips i{font-style:normal;font-size:13px;border:1px solid var(--line);border-radius:20px;padding:2px 10px;color:var(--soft)}
+.card:hover,.card:focus-visible{border-color:var(--acc);outline:none}
+.case .wrap>header{border-top:4px solid var(--ink);padding-top:18px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:15px}
+dt{color:var(--soft)}dd{margin:0;font-weight:600}
+.cover{aspect-ratio:21/9;margin:28px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:36px}
+.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:40px 20px;counter-reset:s}
+.steps li{position:relative;padding:28px 0 0;border-top:2px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:-17px;left:0;width:32px;height:32px;border-radius:50%;background:var(--bp);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps b{display:block;font-size:17px}
+.steps span{color:var(--soft);font-size:15px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;margin-top:10px}
+.res div{border-left:4px solid var(--acc);padding:6px 0 6px 16px}
+.res strong{display:block;font:700 44px/1 "Barlow Condensed",sans-serif}
+.res span{color:var(--soft);font-size:15px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}
+.gal .ph{aspect-ratio:4/3}
+figure{margin:0}figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.sec{margin-top:44px}
+.skills{background:var(--bp);color:#fff}
+.skills .grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.skills .grid div{border-top:2px solid #ffffff55;padding-top:14px}
+.skills ul{margin:0;padding-left:18px;color:#d6e3f3}
+footer{background:var(--bp2);color:#d6e3f3}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:end;justify-content:space-between}
+footer h2{color:#fff}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+footer .note{color:#9db3cf}
+@media(max-width:820px){.hero .wrap,.case .wrap>header{grid-template-columns:minmax(0,1fr)}.headshot{max-width:260px;justify-self:start}nav .links{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Andrew Gammon</b><span class="links"><a href="#about">About</a> &nbsp; <a href="#projects">Projects</a> &nbsp; <a href="#qc">QC device</a> &nbsp; <a href="#internship">Internship</a> &nbsp; <a href="#valuation">Valuation</a> &nbsp; <a href="#skills">Skills</a> &nbsp; <a href="#contact">Contact</a></span></div></nav>
+
+<header class="band hero"><div class="wrap">
+  <div>
+    <span class="tag">Mechanical engineer, May 2027</span>
+    <h1>Andrew Gammon</h1>
+    <p>Mechanical Engineering student at CU Boulder with a business minor and hands-on project engineering experience, working where the technical work meets the client. Looking for a full-time role, especially in sustainable infrastructure.</p>
+    <div class="btns"><a class="btn" href="#projects">See projects</a><a class="btn o" href="#contact">Resume and contact</a></div>
+  </div>
+  <img class="headshot" src="img/headshot.jpg" alt="Headshot of Andrew Gammon" width="600" height="800">
+</div></header>
+
+<section class="band about" id="about"><div class="wrap">
+  <div>
+    <h2>About Me</h2>
+    <p>I'm a mechanical engineering student at the University of Colorado Boulder, minoring in business and Spanish. This past summer I worked as a project engineering intern on prefabricated mechanical equipment for data centers, building the spreadsheets and quality plans that kept projects on track.</p>
+    <p>I spent a semester studying engineering at Universidad Carlos III de Madrid while living with a Spanish host family, and I speak Spanish at a C1 level. I like work that connects the engineering to the people paying for it, and I'm most interested in energy-efficient and sustainable infrastructure.</p>
+    <div class="facts">
+      <div><strong>B.S. ME</strong><span>University of Colorado Boulder</span></div>
+      <div><strong>May 2027</strong><span>Graduation</span></div>
+      <div><strong>Fort Collins</strong><span>Colorado</span></div>
+      <div><strong>Full-time</strong><span>Role I'm seeking</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band projects" id="projects"><div class="wrap">
+  <h2>Selected Projects</h2>
+  <div class="grid" id="cards"></div>
+</div></section>
+
+<section class="band case" id="qc"><div class="wrap">
+  <header>
+    <div><h2>Odin: Automated Multi-View Inspection for Small Machine Shops</h2>
+    <p>Small machine shops run many different parts in small batches, and their inspection options are slow CMMs, single-view vision systems that need an operator to re-fixture parts, or multi-view systems that start in the six figures. Our six-person team is designing Odin, a benchtop machine that inspects a part from five views automatically for a target price of $7,500.</p></div>
+    <dl><dt>Role</dt><dd>Logistics Manager and Mechanical Engineer</dd><dt>Team</dt><dd>6 engineers</dd><dt>Timeline</dt><dd>Aug 2026 to spring 2027</dd><dt>Tools</dt><dd>SolidWorks, Excel, Google Workspace</dd><dt>Course</dt><dd>Engineering Startup Innovations</dd></dl>
+  </header>
+  <div class="sec wide"><a href="img/qc-cad.jpg"><img src="img/qc-cad.jpg" alt="CAD render of the Odin inspection machine: a square aluminum frame with an XY gantry and a red camera and ring light head on a Z axis" width="962" height="793" style="max-width:560px;margin:0 auto 40px"></a></div>
+
+  <div class="cols">
+    <div><h3>How It Works</h3><p>The operator places a part anywhere in a 5 × 5 × 5 in envelope on a backlit glass bed, picks a saved recipe and presses run. A gantry moves a camera and ring light on a pan/tilt head through five views (top and four sides). Our PC software measures each dimension against the drawing tolerance and saves a pass/fail report.</p></div>
+    <div><h3>My Role</h3><p>I held two roles on the team. As a mechanical engineer I designed the electrical enclosure, ran its safety and thermal calculations, kept the bill of materials on budget and drew parts for the machine shop. As logistics manager I led customer discovery and market research, ran the team's meetings, and owned how our reports and presentations looked.</p></div>
+  </div>
+
+  <div class="sec"><h3>Proof of Concept</h3>
+  <p>Before the design review, we tested the idea on a desk: a camera on a rail looking down at a backlit grid, with our software measuring a card-sized part's edges in real time. It showed that a simple camera and backlight setup could find part edges and measure them, which is what the full machine builds on.</p>
+  <div class="poc">
+    <figure><a href="img/qc-poc-setup.jpg"><img src="img/qc-poc-setup.jpg" alt="Desk test setup: a camera on a black aluminum rail above a backlit grid with a dark card-sized part, and a monitor showing the live camera view" loading="lazy" width="1342" height="933"></a><figcaption>Desk test rig: camera on a rail over a backlit part bed</figcaption></figure>
+    <figure><a href="img/qc-poc-measure.jpg"><img src="img/qc-poc-measure.jpg" alt="Camera view of the dark part on the backlit grid with a green measurement line labeled 85.940 mm" loading="lazy" width="697" height="740"></a><figcaption>Live edge-to-edge measurement from the software</figcaption></figure>
+  </div></div>
+
+  <div class="sec"><h3>What I Contributed</h3>
+  <div class="cols">
+    <div><h4>Engineering</h4><ul>
+      <li>Designed the electrical enclosure: chose components to meet the requirements and budget, then built the CAD models and wiring diagrams for the full assembly.</li>
+      <li>Ran safety and thermal calculations on the enclosure and motor systems to confirm they met our safety requirements.</li>
+      <li>Kept a live bill of materials through each redesign so new designs stayed inside the $2,000 budget.</li>
+      <li>Made machine-shop-ready drawings so manufacturing could start.</li>
+      <li>Wrote requirements and background research for the design basis report.</li>
+    </ul></div>
+    <div><h4>Business and Customers</h4><ul>
+      <li>Set up and led customer discovery meetings with industry professionals to learn what shops need and what current solutions cost.</li>
+      <li>Sized the target, serviceable and beachhead markets.</li>
+      <li>Applied to New Venture Creation to keep building the business side of the project.</li>
+    </ul></div>
+    <div><h4>Team and Communication</h4><ul>
+      <li>Scheduled and ran team meetings: found common times, booked rooms, sent agendas and reminders, and filed notes, decisions and action items.</li>
+      <li>Built the team's slide and report templates and edited every deck and report before it went out.</li>
+      <li>Presented my technical work at our preliminary and critical design reviews.</li>
+    </ul></div>
+  </div></div>
+
+  <div class="sec"><h3>Design Targets</h3>
+  <p>The test build is designed and the drawings are done. It gets machined and tested in spring 2027, so these are targets, not measured results yet.</p>
+  <div class="res">
+    <div><strong>±0.002 in</strong><span>Accuracy against a gauge block</span></div>
+    <div><strong>0.001 in</strong><span>Repeatability over 10 runs</span></div>
+    <div><strong>&lt; 60 s</strong><span>Cycle time for all five views</span></div>
+    <div><strong>$2,000</strong><span>Materials budget for the test build</span></div>
+  </div></div>
+
+  <div class="sec"><h3>Why It Matters</h3>
+  <p>Comparable systems cost far more than a small shop can spend on inspection. Odin's target price is $7,500, with an estimated production cost of about $4,400 per unit.</p>
+  <div class="scroll"><table class="itp">
+    <thead><tr><th>System</th><th>Type</th><th>Price</th></tr></thead>
+    <tbody>
+      <tr><td>Keyence IM series</td><td>Single-view vision</td><td>$52,500 to $107,000</td></tr>
+      <tr><td>Mitutoyo CRYSTA-Apex</td><td>CMM</td><td>About $25,000 used</td></tr>
+      <tr><td>ZEISS ScanBox</td><td>Multi-view vision</td><td>Six figures, by quote</td></tr>
+      <tr><td><b>Odin</b></td><td><b>Multi-view vision</b></td><td><b>$7,500 target</b></td></tr>
+    </tbody>
+  </table></div></div>
+
+  <div class="sec"><h3>Process</h3>
+  <ol class="steps">
+    <li><b>Customer Discovery</b><span>Interviews with machinists, quality engineers and industry experts</span></li>
+    <li><b>Requirements</b><span>58 requirements tied to national standards</span></li>
+    <li><b>Design and Analysis</b><span>Five subsystems: vision, gantry, pan/tilt, base plate, electrical</span></li>
+    <li><b>Design Reviews</b><span>Design review done; drawings package ready for manufacturing review</span></li>
+    <li><b>Build and Test</b><span>Machining from January 2027, then a 16-test plan</span></li>
+    <li><b>Expo and New Venture Challenge</b><span>Presenting Odin at the Engineering Expo and the New Venture Challenge, April 2027</span></li>
+  </ol></div>
+
+  <div class="sec"><h3>Gallery</h3>
+  <div class="gal">
+    <figure><a href="img/qc-enclosure.jpg"><img src="img/qc-enclosure.jpg" alt="CAD render of the open electrical enclosure with a cooling fan, e-stop button and mounting plate" loading="lazy" width="539" height="457"></a><figcaption>Electrical enclosure I designed</figcaption></figure>
+    <figure><a href="img/qc-power.jpg"><img src="img/qc-power.jpg" alt="Power distribution diagram from the 24 V supply through the control board and e-stop to stepper drivers, motors, backlight and camera" loading="lazy" width="1400" height="945"></a><figcaption>Power distribution diagram</figcaption></figure>
+    <figure><a href="img/qc-vision.jpg"><img src="img/qc-vision.jpg" alt="CAD render of the pan/tilt camera head with a red ring light" loading="lazy" width="719" height="588"></a><figcaption>Camera and ring light on the pan/tilt head</figcaption></figure>
+    <figure><a href="img/qc-pantilt.jpg"><img src="img/qc-pantilt.jpg" alt="Exploded CAD view of the pan/tilt assembly with numbered parts" loading="lazy" width="1400" height="1010"></a><figcaption>Pan/tilt exploded view</figcaption></figure>
+    <figure><a href="img/qc-ui1.jpg"><img src="img/qc-ui1.jpg" alt="Software screenshot measuring a dark test part between four square reference tags" loading="lazy" width="1400" height="690"></a><figcaption>Automated measurement in our vision software</figcaption></figure>
+    <figure><a href="img/qc-cal.jpg"><img src="img/qc-cal.jpg" alt="Software calibration panel setting image scale from reference tags and a gauge block" loading="lazy" width="705" height="579"></a><figcaption>Calibrating scale from reference tags</figcaption></figure>
+  </div></div>
+</div></section>
+
+<section class="band case alt" id="internship"><div class="wrap">
+  <header>
+    <div><h2>Project Engineering Internship: Tools for Prefabricated Data Center Equipment</h2>
+    <p>Data center projects move fast, and prefabricated mechanical equipment has to be designed, built, inspected and paid for on a tight schedule. My job was to make that easier to track: I built three project control tools and worked with a client's quality engineers on an inspection plan.</p></div>
+    <dl><dt>Role</dt><dd>Project Engineering Intern</dd><dt>Company</dt><dd>U.S. Engineering Innovations, DfMA group</dd><dt>Timeline</dt><dd>Summer 2026</dd><dt>Tools</dt><dd>Excel, Procore, IFP/IFC drawings</dd><dt>Type</dt><dd>Internship</dd></dl>
+  </header>
+
+  <div class="sec cols">
+    <div><h3>Cash Flow Forecasting Model</h3><p>A regenerative Excel model that turns a project's billing and cost schedule into weekly and monthly cash positions, a cost breakdown by category, and a KPI dashboard with margin, peak cash exposure and weeks underwater. It updates as the project moves, so the team can forecast instead of looking back.</p></div>
+    <div><h3>Scope Delineation System</h3><p>Working with preconstruction management, I turned a static scope checklist into a digital register. Each scope item now has an owner, a status and a responsible role, so it's clear who is doing what before work starts.</p></div>
+    <div><h3>Inspection and Testing Plan</h3><p>Together with the client's quality engineers, I wrote an inspection and testing plan for specialized equipment. Each check is tied to a risk from the process FMEA, with acceptance criteria, an inspection method, a record, and a hold, witness or review point.</p></div>
+  </div>
+
+  <div class="sec"><h3>How an Inspection Plan Is Laid Out</h3>
+  <p>A simplified example of the structure I used, with generic rows instead of the real plan.</p>
+  <div class="scroll"><table class="itp stack">
+    <thead><tr><th>Stage</th><th>Inspection point</th><th>Risk addressed</th><th>Acceptance criteria</th><th>Method</th><th>Hold type</th></tr></thead>
+    <tbody>
+      <tr><td>1.01</td><td>Vendor certificate of conformance</td><td>Wrong material or coating</td><td>Certificate matches the PO</td><td>Document review</td><td><span class="h w">Witness</span></td></tr>
+      <tr><td>1.02</td><td>Incoming dimensional check</td><td>Out-of-tolerance parts reach fabrication</td><td>Within PO tolerance</td><td>Measurement, AQL sampling</td><td><span class="h w">Witness</span></td></tr>
+      <tr><td>1.06</td><td>Off-the-shelf items</td><td>Missing or damaged parts</td><td>Correct quantity and parts</td><td>Review against PO and BOM</td><td><span class="h hd">Hold</span></td></tr>
+      <tr><td>2.01</td><td>Inventory location labels</td><td>Nonconforming material gets issued</td><td>All locations labeled</td><td>Visual inspection</td><td><span class="h r">Review</span></td></tr>
+    </tbody>
+  </table></div></div>
+
+  <div class="sec"><h3>Results</h3>
+  <div class="res">
+    <div><strong>3</strong><span>Project control tools built and put into use</span></div>
+    <div><strong>1</strong><span>Inspection and testing plan written with a client's quality team</span></div>
+  </div></div>
+
+  <div class="sec cols">
+    <div><h3>What Was Hard</h3><p>Learning where a prefabrication group fits in the construction process, and learning the acronyms. Every team had its own.</p></div>
+    <div><h3>What I Learned</h3><p>Asking questions early and putting myself in uncomfortable situations paid off, and an outside view often brought new ideas. The biggest lesson was how much effective communication matters.</p></div>
+  </div>
+</div></section>
+
+<section class="band case" id="valuation"><div class="wrap">
+  <header>
+    <div><h2>Stock Valuation Challenge, First Place: Valuing DiamondRock Hospitality</h2>
+    <p>Our team valued DiamondRock Hospitality, a hotel REIT with 36 hotels and resorts, using four methods, and concluded its stock was moderately overvalued. We presented and defended the call to a panel of industry experts and took first place and a $1,000 prize.</p></div>
+    <dl><dt>Role</dt><dd>Analyst and presenter</dd><dt>Team</dt><dd>6 students</dd><dt>When</dt><dd>Fall 2026</dd><dt>Course</dt><dd>MCEN 4228</dd><dt>Tools</dt><dd>Excel, 10-K and 10-Q filings</dd></dl>
+  </header>
+
+  <div class="sec wide"><a href="img/valuation-conclusion.jpg"><img src="img/valuation-conclusion.jpg" alt="Football field chart comparing fair value ranges from trading comps, precedent deals, DCF and bottoms-up NAV against the market price" width="1280" height="720"></a></div>
+
+  <div class="sec"><h3>Process</h3>
+  <ol class="steps">
+    <li><b>Company Research</b><span>Business model, guest mix and property portfolio from filings</span></li>
+    <li><b>Forecast</b><span>Revenue built hotel type by hotel type, from occupancy and room rates</span></li>
+    <li><b>DCF</b><span>Free cash flow to 2031, WACC 9.1%, long-run growth 2 to 3%</span></li>
+    <li><b>Comps and Deals</b><span>Peer multiples and recent hotel sale cap rates</span></li>
+    <li><b>Bottoms-Up NAV</b><span>Every hotel valued by type, then summed</span></li>
+  </ol></div>
+
+  <div class="sec"><h3>Results</h3>
+  <div class="res">
+    <div><strong>$12.86</strong><span>Our fair value per share</span></div>
+    <div><strong>$14.52</strong><span>Market price, 13% above our midpoint</span></div>
+    <div><strong>1st</strong><span>Place in the challenge, with a $1,000 prize</span></div>
+  </div></div>
+
+  <div class="sec"><h3>Gallery</h3>
+  <div class="gal">
+    <figure><a href="img/valuation-dcf.jpg"><img src="img/valuation-dcf.jpg" alt="Slide with historical results, forecast and DCF value bridge" loading="lazy" width="1280" height="720"></a><figcaption>Forecast and DCF bridge</figcaption></figure>
+    <figure><a href="img/valuation-comps.jpg"><img src="img/valuation-comps.jpg" alt="Slide with peer EBITDA and AFFO multiples" loading="lazy" width="1280" height="720"></a><figcaption>Trading comparables against peers</figcaption></figure>
+    <figure><a href="img/valuation-nav.jpg"><img src="img/valuation-nav.jpg" alt="Waterfall chart building net asset value per share from each hotel type" loading="lazy" width="1280" height="720"></a><figcaption>Bottoms-up NAV, hotel type by hotel type</figcaption></figure>
+  </div></div>
+
+  <div class="sec"><h3>Why It's Here</h3><p>It isn't an engineering project, but it's the same skill set I use as an engineer: building a model from real data, testing it from several angles, and defending the result to experts.</p></div>
+</div></section>
+
+<section class="band skills" id="skills"><div class="wrap">
+  <h2>Skills and Tools</h2>
+  <div class="grid">
+    <div><h3>Software</h3><ul><li>SolidWorks (CSWA)</li><li>MATLAB</li><li>Excel</li><li>Procore</li></ul></div>
+    <div><h3>Manufacturing</h3><ul><li>CNC machining</li><li>Welding</li><li>Laser cutting</li><li>Technical drawings</li></ul></div>
+    <div><h3>Documentation</h3><ul><li>IFP/IFC drawings</li><li>Submittals</li><li>Inspection and testing plans</li></ul></div>
+    <div><h3>Languages</h3><ul><li>English</li><li>Spanish (C1, Seal of Biliteracy)</li></ul></div>
+  </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <div><h2>Let's Talk</h2><p>I'm looking for a full-time mechanical engineering role starting in 2027.</p></div>
+  <ul><li>Email: <a href="mailto:anga6828@colorado.edu">anga6828@colorado.edu</a></li><li>LinkedIn: add link</li><li>Resume: add PDF link</li><li>Fort Collins, Colorado</li></ul>
+</div></footer>
+
+<script>
+{
+  const p=[
+    ["Engineering Startup Innovations, 2026–27","Odin: Automated Multi-View Inspection for Machine Shops","A gantry-mounted camera checks a part from five views against its drawing, at a fraction of the price of commercial systems.",["Machine vision","Gantry design","Customer discovery"],"#qc",""],
+    ["Internship, Summer 2026","Project Engineering Tools for Data Center Equipment","Three project control tools and a client inspection plan for prefabricated mechanical equipment.",["Excel","QA/QC","DfMA"],"#internship",""],
+    ["Competition, Fall 2026","Stock Valuation Challenge, First Place","Four-method valuation of a hotel REIT, presented to a panel of industry experts. Won first place and $1,000.",["Financial modeling","DCF"],"#valuation",""]
+  ];
+  document.getElementById('cards').innerHTML=p.map(c=>{const t=c[4]?'a':'div';return `<${t} class="card"${c[4]?` href="${c[4]}"`:''}><div class="b"><small>${c[0]}</small><h3>${c[1]}</h3><p>${c[2]}</p>${c[5]?`<span><span class="soon">${c[5]}</span></span>`:''}<div class="chips">${c[3].map(x=>`<i>${x}</i>`).join('')}</div></div></${t}>`}).join('');
+}
+</script>
+</body>
+</html>
